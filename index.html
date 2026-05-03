@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthikeya's Men's Choice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #050810;
+      --bg2: #0c1020;
+      --card: #111827;
+      --card2: #1a2238;
+      --neon-yellow: #f5c518;
+      --neon-blue: #00d4ff;
+      --neon-green: #39ff14;
+      --text: #f0f4ff;
+      --text-muted: #8a9bc0;
+      --border: #1e2d4a;
+      --radius: 14px;
+      --shadow: 0 8px 32px rgba(0,212,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ANIMATED GRADIENT BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #050810 0%, #0a0f22 25%, #070d1c 50%, #0c0818 75%, #050810 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      z-index: -2;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(245,197,24,0.04) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes gradientShift {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* ===== NAVBAR ===== */
+    /* UPDATED */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5,8,16,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,212,255,0.15);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo-img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--neon-yellow);
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(245,197,24,0.4);
+      white-space: nowrap;
+    }
+    .nav-logo-sub {
+      font-size: 9px;
+      color: var(--neon-blue);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .nav-search {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+    .nav-search input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 20px 10px 44px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .nav-search input:focus {
+      border-color: var(--neon-blue);
+      background: rgba(0,212,255,0.05);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    }
+    .nav-search input::placeholder { color: var(--text-muted); }
+    .nav-search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); background: rgba(0,212,255,0.08); }
+    .cart-count {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--neon-yellow);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ===== HERO ===== */
+    /* UPDATED */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 12vw, 110px);
+      line-height: 0.95;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff 30%, var(--neon-yellow) 60%, var(--neon-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 30px rgba(245,197,24,0.2));
+    }
+    .hero-tagline {
+      font-size: 16px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+    }
+    .hero-search-big {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-search-big input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(0,212,255,0.3);
+      border-radius: 60px;
+      padding: 16px 24px 16px 54px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .hero-search-big input:focus {
+      border-color: var(--neon-blue);
+      background: rgba(0,212,255,0.05);
+      box-shadow: 0 0 30px rgba(0,212,255,0.12);
+    }
+    .hero-search-big input::placeholder { color: var(--text-muted); }
+    .hero-search-big-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-blue);
+      font-size: 20px;
+    }
+    .hero-line {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--neon-yellow), var(--neon-blue));
+      margin: 40px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-title span { color: var(--neon-yellow); }
+    .section-subtitle { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; }
+    .section-header { margin-bottom: 32px; }
+
+    /* ===== TRENDING SECTION ===== */
+    /* NEW */
+    .trending-section {
+      padding: 60px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .trending-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .trending-badge {
+      background: linear-gradient(135deg, var(--neon-yellow), #ff6b00);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,197,24,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(245,197,24,0); }
+    }
+    .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* ===== FILTERS ===== */
+    /* UPDATED */
+    .filters-section {
+      padding: 0 24px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .filter-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--neon-blue), #0099cc);
+      border-color: transparent;
+      color: #000;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0,212,255,0.3);
+    }
+
+    /* ===== PRODUCTS SECTION ===== */
+    /* UPDATED */
+    .products-section {
+      padding: 0 24px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    /* UPDATED */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,212,255,0.4);
+      box-shadow: 0 20px 60px rgba(0,212,255,0.12), 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .product-card.trending-card {
+      border-color: rgba(245,197,24,0.5);
+      box-shadow: 0 0 20px rgba(245,197,24,0.1);
+    }
+    .product-card.trending-card:hover {
+      border-color: var(--neon-yellow);
+      box-shadow: 0 20px 60px rgba(245,197,24,0.2), 0 0 30px rgba(245,197,24,0.15);
+    }
+
+    .trending-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, var(--neon-yellow), #ff6b00);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+
+    .product-image-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-image { transform: scale(1.08); }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,8,16,0.9) 0%, transparent 60%);
+    }
+
+    .product-info {
+      padding: 16px 18px 18px;
+    }
+    .product-category-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .product-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--neon-yellow);
+      margin-bottom: 14px;
+    }
+    .product-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .size-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .size-btn:hover, .size-btn.selected {
+      background: var(--neon-blue);
+      border-color: var(--neon-blue);
+      color: #000;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--neon-blue), #0084cc);
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      color: #000;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .add-to-cart-btn:hover {
+      background: linear-gradient(135deg, var(--neon-yellow), #e6a800);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,197,24,0.3);
+    }
+
+    .whatsapp-order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .whatsapp-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+
+    .no-products {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+    .no-products-icon { font-size: 48px; margin-bottom: 16px; }
+    .no-products h3 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+
+    /* ===== GALLERY SECTION ===== */
+    /* NEW */
+    .gallery-section {
+      padding: 60px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-empty {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 40px;
+      grid-column: 1/-1;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    /* NEW */
+    .contact-section {
+      padding: 60px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .contact-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,212,255,0.4);
+      box-shadow: 0 12px 32px rgba(0,212,255,0.1);
+    }
+    .contact-card.whatsapp:hover {
+      border-color: #25d366;
+      box-shadow: 0 12px 32px rgba(37,211,102,0.15);
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .contact-icon.call { background: rgba(0,212,255,0.15); }
+    .contact-icon.whatsapp-icon { background: rgba(37,211,102,0.15); }
+    .contact-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+    .contact-number { font-size: 16px; font-weight: 700; }
+
+    /* ===== CART MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,0,0,0.15); border-color: red; color: red; }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item img {
+      width: 70px; height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .cart-item-size { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .cart-item-price { color: var(--neon-yellow); font-weight: 700; font-size: 16px; }
+    .cart-remove {
+      background: none;
+      border: none;
+      color: #ff4444;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px;
+      align-self: center;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .cart-total-amount { color: var(--neon-yellow); font-family: 'Bebas Neue', sans-serif; font-size: 28px; }
+    .cart-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+    .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--neon-yellow);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .footer-sub { font-size: 12px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 24px; }
+    .footer-copy { font-size: 12px; color: var(--text-muted); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--card2);
+      border: 1px solid var(--neon-blue);
+      color: var(--text);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 8px 32px rgba(0,212,255,0.2);
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.68,-0.55,0.27,1.55);
+    }
+    .toast.show { transform: translateX(0); }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar { padding: 0 16px; }
+      .nav-logo-text { font-size: 15px; }
+      .nav-search { display: none; }
+      .hero { padding: 60px 16px 40px; }
+      .products-section, .trending-section, .filters-section,
+      .gallery-section, .contact-section { padding-left: 16px; padding-right: 16px; }
+      .contact-card { min-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid, .trending-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-info { padding: 12px; }
+      .product-price { font-size: 22px; }
+      .add-to-cart-btn, .whatsapp-order-btn { padding: 11px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<!-- UPDATED -->
+<nav class="navbar">
+  <a href="#" class="nav-logo" id="logoLink">
+    <div>
+      <div class="nav-logo-text" id="navShopName">KARTHIKEYA'S MEN'S CHOICE</div>
+      <div class="nav-logo-sub">Premium Fashion</div>
+    </div>
+  </a>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="navSearchInput" placeholder="Search products..." oninput="handleSearch(this.value)" />
+  </div>
+  <div class="nav-actions">
+    <a href="#contact" class="nav-btn" id="waNavBtn" title="WhatsApp">💬</a>
+    <a href="#contact" class="nav-btn" id="callNavBtn" title="Call">📞</a>
+    <button class="nav-btn" onclick="openCart()" title="Cart">
+      🛒<span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<!-- UPDATED -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ Wear What You Are</div>
+  <h1 id="heroTitle">KARTHIKEYA'S<br>MEN'S CHOICE</h1>
+  <p class="hero-tagline">Bold Styles. Real Fashion. Every Day.</p>
+  <div class="hero-search-big">
+    <span class="hero-search-big-icon">🔍</span>
+    <input type="text" id="heroSearch" placeholder="Search shirts, jeans, t-shirts..." oninput="handleSearch(this.value)" />
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- ===== TRENDING SECTION ===== -->
+<!-- NEW -->
+<section class="trending-section" id="trendingSection">
+  <div class="section-header">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <div class="section-title">🔥 TRENDING <span>NOW</span></div>
+      <div class="trending-badge">HOT</div>
+    </div>
+    <div class="section-subtitle">The looks everyone's talking about</div>
+  </div>
+  <div class="trending-grid" id="trendingGrid">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<!-- ===== FILTERS ===== -->
+<!-- UPDATED -->
+<section class="filters-section">
+  <div class="section-header">
+    <div class="section-title">ALL <span>PRODUCTS</span></div>
+    <div class="section-subtitle">Browse our full collection</div>
+  </div>
+  <div class="filter-label">Filter by Category</div>
+  <div class="filter-buttons" id="filterButtons">
+    <button class="filter-btn active" onclick="filterProducts('All Products', this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('Shirts', this)">Shirts</button>
+    <button class="filter-btn" onclick="filterProducts('T-Shirts', this)">T-Shirts</button>
+    <button class="filter-btn" onclick="filterProducts('Jeans', this)">Jeans</button>
+    <button class="filter-btn" onclick="filterProducts('Casual Wear', this)">Casual Wear</button>
+    <button class="filter-btn" onclick="filterProducts('New Arrivals', this)">New Arrivals</button>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<!-- UPDATED -->
+<section class="products-section">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<!-- NEW -->
+<section class="gallery-section" id="gallerySection">
+  <div class="section-header">
+    <div class="section-title">📸 STYLE <span>GALLERY</span></div>
+    <div class="section-subtitle">Curated looks & inspiration</div>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<!-- NEW -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="section-title">📬 GET IN <span>TOUCH</span></div>
+    <div class="section-subtitle">We're just a call or message away</div>
+  </div>
+  <div class="contact-cards" id="contactCards">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo" id="footerName">KARTHIKEYA'S MEN'S CHOICE</div>
+  <div class="footer-sub">PREMIUM MEN'S FASHION</div>
+  <div class="footer-copy">© 2024 Karthikeya's Men's Choice. All rights reserved.</div>
+</footer>
+
+<!-- ===== CART MODAL ===== -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <div class="modal-title">
+      YOUR CART
+      <button class="modal-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsContainer"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-amount" id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkoutViaWhatsApp()">💬 Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// STORAGE KEYS
+// =============================================
+const KEYS = {
+  menu: 'menuItems',
+  gallery: 'galleryItems',
+  shopInfo: 'shopInfo'
+};
+
+// =============================================
+// DEFAULT DATA
+// =============================================
+const defaultProducts = [
+  { id: 1, name: 'Classic Slim Fit Shirt', price: 899, category: 'Shirts', image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop', sizes: ['S','M','L','XL'], trending: true },
+  { id: 2, name: 'Graphic Round Neck Tee', price: 499, category: 'T-Shirts', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop', sizes: ['S','M','L','XL','XXL'], trending: true },
+  { id: 3, name: 'Slim Fit Stretch Jeans', price: 1299, category: 'Jeans', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop', sizes: ['28','30','32','34','36'], trending: false },
+  { id: 4, name: 'Relaxed Casual Jogger', price: 799, category: 'Casual Wear', image: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&h=300&fit=crop', sizes: ['S','M','L','XL'], trending: false },
+  { id: 5, name: 'Premium Linen Shirt', price: 1099, category: 'New Arrivals', image: 'https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=400&h=300&fit=crop', sizes: ['S','M','L','XL'], trending: true },
+  { id: 6, name: 'Black Skinny Jeans', price: 1499, category: 'Jeans', image: 'https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=400&h=300&fit=crop', sizes: ['28','30','32','34'], trending: true }
+];
+
+const defaultShopInfo = {
+  shopName: "KARTHIKEYA'S MEN'S CHOICE",
+  phone1: '',
+  phone2: '',
+  whatsapp: '',
+  logoUrl: ''
+};
+
+// =============================================
+// LOAD DATA
+// =============================================
+function getProducts() {
+  const stored = localStorage.getItem(KEYS.menu);
+  if (stored) return JSON.parse(stored);
+  localStorage.setItem(KEYS.menu, JSON.stringify(defaultProducts));
+  return defaultProducts;
+}
+
+function getGallery() {
+  const stored = localStorage.getItem(KEYS.gallery);
+  return stored ? JSON.parse(stored) : [];
+}
+
+function getShopInfo() {
+  const stored = localStorage.getItem(KEYS.shopInfo);
+  return stored ? { ...defaultShopInfo, ...JSON.parse(stored) } : defaultShopInfo;
+}
+
+// =============================================
+// CART
+// =============================================
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+
+function updateCartCount() {
+  document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+}
+
+function openCart() { document.getElementById('cartModal').classList.add('open'); renderCart(); }
+function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+function renderCart() {
+  const container = document.getElementById('cartItemsContainer');
+  const totalEl = document.getElementById('cartTotal');
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="cart-empty">🛒<br><br>Your cart is empty</div>';
+    totalEl.textContent = '₹0';
+    return;
+  }
+  let total = 0;
+  container.innerHTML = cart.map((item, i) => {
+    total += item.price * item.qty;
+    return `<div class="cart-item">
+      <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/70x70?text=IMG'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-size">Size: ${item.size} &nbsp;·&nbsp; Qty: ${item.qty}</div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString()}</div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart(${i})">🗑</button>
+    </div>`;
+  }).join('');
+  totalEl.textContent = '₹' + total.toLocaleString();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+function addToCart(product, selectedSize) {
+  if (!selectedSize) { showToast('Please select a size first!'); return; }
+  const existing = cart.find(i => i.id === product.id && i.size === selectedSize);
+  if (existing) { existing.qty++; }
+  else { cart.push({ id: product.id, name: product.name, price: product.price, image: product.image || '', size: selectedSize, qty: 1 }); }
+  saveCart();
+  updateCartCount();
+  showToast(`✅ ${product.name} added to cart!`);
+}
+
+function checkoutViaWhatsApp() {
+  const info = getShopInfo();
+  const wa = info.whatsapp;
+  if (!wa) { showToast('WhatsApp number not set. Contact admin.'); return; }
+  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map(i => `• ${i.name} (Size: ${i.size}, Qty: ${i.qty}) - ₹${(i.price * i.qty).toLocaleString()}`).join('\n');
+  const msg = `Hi! I'd like to order from Karthikeya's Men's Choice:\n\n${lines}\n\nTotal: ₹${total.toLocaleString()}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// =============================================
+// SEARCH & FILTER
+// =============================================
+let currentSearch = '';
+let currentCategory = 'All Products';
+
+function handleSearch(val) {
+  currentSearch = val;
+  // Sync both search inputs
+  document.getElementById('navSearchInput').value = val;
+  document.getElementById('heroSearch').value = val;
+  renderProducts();
+  renderTrending();
+}
+
+function filterProducts(category, btn) {
+  currentCategory = category;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function getFilteredProducts() {
+  const products = getProducts();
+  return products.filter(p => {
+    const matchCat = currentCategory === 'All Products' || p.category === currentCategory;
+    const matchSearch = !currentSearch || p.name.toLowerCase().includes(currentSearch.toLowerCase()) || (p.category || '').toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+}
+
+// =============================================
+// RENDER PRODUCT CARD
+// =============================================
+function buildProductCard(p, isTrending = false) {
+  const info = getShopInfo();
+  const wa = info.whatsapp;
+  const waLink = wa ? `https://wa.me/${wa}?text=${encodeURIComponent('Hi, I want to buy ' + p.name)}` : '#';
+  const sizes = Array.isArray(p.sizes) ? p.sizes : (p.sizes ? p.sizes.split(',').map(s => s.trim()) : []);
+  const sizeBtns = sizes.map(s => `<button class="size-btn" data-size="${s}" onclick="selectSize(this, event)">${s}</button>`).join('');
+  const trendTag = p.trending ? `<div class="trending-tag">🔥 Trending</div>` : '';
+  const cardClass = p.trending ? 'product-card trending-card' : 'product-card';
+  const catTag = p.category ? `<div class="product-category-tag">${p.category}</div>` : '';
+
+  return `<div class="${cardClass}" id="card-${p.id}">
+    ${trendTag}
+    <div class="product-image-wrap">
+      <img src="${p.image || 'https://via.placeholder.com/400x300?text=Product'}" alt="${p.name}" class="product-image" onerror="this.src='https://via.placeholder.com/400x300?text=Product'">
+      <div class="product-overlay"></div>
+    </div>
+    <div class="product-info">
+      ${catTag}
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">₹${Number(p.price).toLocaleString()}</div>
+      <div class="product-sizes">${sizeBtns}</div>
+      <button class="add-to-cart-btn" onclick="addToCartFromCard(${p.id}, event)">🛒 Add to Cart</button>
+      <a class="whatsapp-order-btn" href="${waLink}" target="_blank">
+        💬 Order on WhatsApp
+      </a>
+    </div>
+  </div>`;
+}
+
+function selectSize(btn, e) {
+  e.stopPropagation();
+  const card = btn.closest('.product-card');
+  card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function addToCartFromCard(productId, e) {
+  e.stopPropagation();
+  const products = getProducts();
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  const card = document.getElementById('card-' + productId);
+  const selected = card ? card.querySelector('.size-btn.selected') : null;
+  const size = selected ? selected.dataset.size : null;
+  addToCart(product, size);
+}
+
+// =============================================
+// RENDER PRODUCTS
+// =============================================
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const filtered = getFilteredProducts();
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-products"><div class="no-products-icon">🔍</div><h3>No items found</h3><p>Try a different search or category</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => buildProductCard(p, false)).join('');
+}
+
+// =============================================
+// RENDER TRENDING
+// =============================================
+function renderTrending() {
+  const trendingGrid = document.getElementById('trendingGrid');
+  const trendingSection = document.getElementById('trendingSection');
+  const products = getProducts();
+  const trending = products.filter(p => p.trending && (!currentSearch || p.name.toLowerCase().includes(currentSearch.toLowerCase())));
+  if (trending.length === 0) {
+    trendingSection.style.display = 'none';
+    return;
+  }
+  trendingSection.style.display = 'block';
+  trendingGrid.innerHTML = trending.map(p => buildProductCard(p, true)).join('');
+}
+
+// =============================================
+// RENDER GALLERY
+// =============================================
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  const items = getGallery();
+  const section = document.getElementById('gallerySection');
+  if (items.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  grid.innerHTML = items.map((url, i) => `<div class="gallery-item"><img src="${url}" alt="Gallery ${i+1}" onerror="this.src='https://via.placeholder.com/300?text=Image'"></div>`).join('');
+}
+
+// =============================================
+// RENDER CONTACT
+// =============================================
+function renderContact() {
+  const info = getShopInfo();
+  const cards = document.getElementById('contactCards');
+  let html = '';
+  if (info.phone1) {
+    html += `<a class="contact-card" href="tel:${info.phone1}">
+      <div class="contact-icon call">📞</div>
+      <div><div class="contact-label">Call Us</div><div class="contact-number">${info.phone1}</div></div>
+    </a>`;
+  }
+  if (info.phone2) {
+    html += `<a class="contact-card" href="tel:${info.phone2}">
+      <div class="contact-icon call">📞</div>
+      <div><div class="contact-label">Alternate Number</div><div class="contact-number">${info.phone2}</div></div>
+    </a>`;
+  }
+  if (info.whatsapp) {
+    html += `<a class="contact-card whatsapp" href="https://wa.me/${info.whatsapp}" target="_blank">
+      <div class="contact-icon whatsapp-icon">💬</div>
+      <div><div class="contact-label">WhatsApp</div><div class="contact-number">+${info.whatsapp}</div></div>
+    </a>`;
+  }
+  if (!html) {
+    html = `<p style="color:var(--text-muted);padding:20px;">Contact info not set. Visit admin panel to add contact details.</p>`;
+  }
+  cards.innerHTML = html;
+}
+
+// =============================================
+// RENDER SHOP INFO
+// =============================================
+function renderShopInfo() {
+  const info = getShopInfo();
+  const name = info.shopName || "KARTHIKEYA'S MEN'S CHOICE";
+  document.getElementById('navShopName').textContent = name;
+  document.getElementById('heroTitle').innerHTML = name.replace("'S", "'S<br>").toUpperCase() + '<br>CHOICE' || name;
+  document.getElementById('footerName').textContent = name;
+
+  // Update WhatsApp nav button
+  if (info.whatsapp) {
+    document.getElementById('waNavBtn').href = `https://wa.me/${info.whatsapp}`;
+    document.getElementById('waNavBtn').target = '_blank';
+  }
+  if (info.phone1) {
+    document.getElementById('callNavBtn').href = `tel:${info.phone1}`;
+  }
+  if (info.logoUrl) {
+    const logoEl = document.createElement('img');
+    logoEl.src = info.logoUrl;
+    logoEl.className = 'nav-logo-img';
+    document.querySelector('.nav-logo').prepend(logoEl);
+  }
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// =============================================
+// INIT
+// =============================================
+function init() {
+  renderShopInfo();
+  renderTrending();
+  renderProducts();
+  renderGallery();
+  renderContact();
+  updateCartCount();
+}
+
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
